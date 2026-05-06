@@ -6,9 +6,9 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.User;
 import com.example.demo.repo.Userrepo;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import reactor.core.publisher.Mono;
-import tools.jackson.databind.ObjectMapper;
 
 @Service
 public class Userservice {
@@ -27,10 +27,10 @@ public class Userservice {
 	public Mono<User> getByUser(Long id) {
 
 		Mono<User> user = userrepo.findById(id)
-				.doOnNext(l -> log.info("the user api called: {}", mapper.writeValueAsString(l)))
+				.doOnNext(l -> log.info("the user api called: {}", l))
 				.switchIfEmpty(Mono.error(new RuntimeException("User not found")))
 				.doOnError(l -> {
-					log.error("The api called faild: {}", mapper.writeValueAsString(l.getMessage()));
+					log.error("The api called faild: {}", l.getMessage());
 				});
 		return user;
 	}

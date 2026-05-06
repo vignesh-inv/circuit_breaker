@@ -8,7 +8,7 @@ import com.example.demo.entity.Profileentity;
 import com.example.demo.repo.Profilerepo;
 
 import reactor.core.publisher.Mono;
-import tools.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class profileservice {
@@ -28,7 +28,7 @@ public class profileservice {
 
 		Mono<Profileentity> profile = profilerepo.findById(id)
 				.switchIfEmpty((Mono.error(new RuntimeException("User not found"))))
-				.doOnNext(l -> log.info("The Profile api called :{} ", mapper.writeValueAsString(l)))
+				.doOnNext(l -> log.info("The Profile api called :{} ", l))
 				.doOnError(l -> log.error("The Profile api fail due to :{} ", l.getMessage()));
 
 		return profile;

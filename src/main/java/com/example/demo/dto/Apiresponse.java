@@ -9,7 +9,9 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-@JsonInclude(value = Include.NON_NULL)
+import reactor.core.publisher.Mono;
+
+//@JsonInclude(value = Include.NON_NULL)
 @JsonPropertyOrder({ "user", "profile", "orders", "status" })
 public class Apiresponse {
 
@@ -20,6 +22,8 @@ public class Apiresponse {
 	private List<Order> orders;
 
 	private String status;
+	
+	private String message;
 
 	public User getUser() {
 		return user;
@@ -48,20 +52,34 @@ public class Apiresponse {
 	public String getStatus() {
 		return status;
 	}
+	
 
 	public void setStatus(String status) {
 		this.status = status;
 	}
+	
+	
 
-	public Apiresponse(User user, Profileentity profile, List<Order> orders, String status) {
+	public String getMessage() {
+		return message;
+	}
+
+	public void setMessage(String message) {
+		this.message = message;
+	}
+
+	
+	
+
+
+	public Apiresponse(User user, Profileentity profile, List<Order> orders, String status, String message) {
 		super();
 		this.user = user;
 		this.profile = profile;
 		this.orders = orders;
 		this.status = status;
+		this.message = message;
 	}
-	
-
 
 	public Apiresponse() {
 		super();

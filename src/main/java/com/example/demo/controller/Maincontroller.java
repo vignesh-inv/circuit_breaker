@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.dto.Apiresponse;
 import com.example.demo.service.Mainservice;
+import com.fasterxml.jackson.core.JsonProcessingException;
 
 import reactor.core.publisher.Mono;
 
@@ -22,7 +23,7 @@ public class Maincontroller {
 	}
 	
 	@GetMapping("/user-full/{id}")
-	public Mono<ResponseEntity<Apiresponse>> callOtherApis (@PathVariable Long id){
+	public Mono<ResponseEntity<Apiresponse>> callOtherApis (@PathVariable Long id) throws JsonProcessingException{
 		return mainservice.callApi(id).map(ResponseEntity::ok)
 				.defaultIfEmpty(ResponseEntity.notFound().build());
 	}
